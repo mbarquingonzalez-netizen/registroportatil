@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro Portátiles IES María Inmaculada</title>
+    <!-- 1. Tailwind CSS para el diseño --><script src="https://cdn.tailwindcss.com"></script>
+    <!-- 2. Lucide Icons (Iconos) --><script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <!-- 3. Supabase Client Library --><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <style>
+        /* Estilo para que se vea bien mientras carga la app */
+        body { font-family: 'Inter', sans-serif; }
+        [data-page] { display: none; }
+        [data-page="checkout"] { display: block; }
+        .is-active { display: block !important; }
+    </style>
+</head>
+<body class="bg-gray-50 flex flex-col items-center p-4 min-h-screen">
+
+    <!-- 4. Encabezado de la Aplicación --><header class="w-full max-w-4xl flex flex-col sm:flex-row items-center justify-between p-4 bg-white rounded-xl shadow-lg">
+        <div class="flex items-center">
+            <!-- LOGO IESMAI INSERTADO AQUÍ --><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASwAAAEsCAYAAAB5fY51AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YSUAAAz0SURBVHgB7d0LjFtX3fb7+WdO2110Cjptl26z1o7W2bRp05V2J61jF8dOnbT9Sds7bT3xidN3Kk18k+9XyNOnn7x22v3v9d/3f/7/f372138QAAAAAElFTkSuQmCC" alt="Logo IESMAI" class="w-12 h-12 mr-3" />
+            <h1 class="text-2xl sm:text-3xl font-bold text-blue-700 whitespace-nowrap">
+                Registro Portátiles IES María Inmaculada
+            </h1>
+        </div>
+        <div class="flex items-center space-x-3 mt-4 sm:mt-0">
+            <button id="checkoutBtn" data-page-target="checkout" class="page-nav px-4 py-2 text-sm font-semibold rounded-lg transition duration-200 shadow-md flex items-center bg-blue-600 text-white hover:bg-blue-700">
+                <i data-lucide="laptop" class="w-4 h-4 mr-2"></i>
+                Registro
+            </button>
+            <button id="consultationBtn" data-page-target="consultation" class="page-nav px-4 py-2 text-sm font-semibold rounded-lg transition duration-200 shadow-md flex items-center bg-gray-200 text-gray-700 hover:bg-gray-300">
+                <i data-lucide="list" class="w-4 h-4 mr-2"></i>
+                Consulta
+            </button>
+        </div>
+    </header>
+
+    <main class="w-full max-w-4xl p-6 bg-white rounded-xl shadow-2xl mt-4 sm:mt-8">
+        <!-- 5. Vista de Registro (Check-out) --><div data-page="checkout" class="is-active animate-in fade-in">
+            <h2 class="text-xl font-semibold mb-6 text-blue-600 flex items-center">
+                <i data-lucide="arrow-left-right" class="w-5 h-5 mr-2"></i>
+                Registro de Uso de Portátil (Check-out)
+            </h2>
+            
+            <form id="laptopForm" class="space-y-4">
+                <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                    <div class="flex-1 relative">
+                        <label for="studentName1" class="block text-sm font-medium text-gray-700 mb-1">Nombre y Apellidos (Alumno 1)</label>
+                        <div class="relative">
+                            <i data-lucide="user" class="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400"></i>
+                            <input type="text" id="studentName1" placeholder="Ej: Laura Gómez (Obligatorio)" class="mt-1 block w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500 transition duration-150 ease-in-out" required>
+                        </div>
+                    </div>
+                    <div class="flex-1 relative">
+                        <label for="studentName2" class="block text-sm font-medium text-gray-700 mb-1">Nombre y Apellidos (Alumno 2 - Opcional)</label>
+                        <div class="relative">
+                            <i data-lucide="user" class="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400"></i>
+                            <input type="text" id="studentName2" placeholder="Ej: Juan Pérez (Para uso compartido)" class="mt-1 block w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500 transition duration-150 ease-in-out">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                    <div class="flex-1 relative">
+                        <label for="studentCourse" class="block text-sm font-medium text-gray-700 mb-1">Curso / Clase</label>
+                        <div class="relative">
+                            <i data-lucide="book-open" class="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400"></i>
+                            <input type="text" id="studentCourse" placeholder="Ej: 1º Bach. A" class="mt-1 block w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500 transition duration-150 ease-in-out" required>
+                        </div>
+                    </div>
+                    <div class="flex-1 relative">
+                        <label for="laptopSelect" class="block text-sm font-medium text-gray-700 mb-1">Seleccionar Portátil</label>
+                        <div class="relative">
+                            <i data-lucide="laptop" class="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400"></i>
+                            <select id="laptopSelect" class="mt-1 block w-full pl-10 pr-4 py-2 border border-gray-300 bg-white rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500 text-base appearance-none transition duration-150 ease-in-out" required>
+                                <option value="" disabled selected>-- Elige el ID del Portátil --</option>
+                                <!-- Opciones cargadas por JS --></select>
+                        </div>
+                    </div>
+                </div>
+
+                <button
+                    type="submit"
+                    id="submitButton"
+                    class="w-full flex items-center justify-center px-6 py-3 border border-transparent text-base font-medium rounded-lg shadow-xl text-white bg-blue-600 hover:bg-blue-700 transform hover:scale-[1.01] transition duration-200"
+                >
+                    <i data-lucide="laptop" class="w-5 h-5 mr-2"></i>
+                    Registrar Uso
+                </button>
+            </form>
+            <div id="message" style="display:none;"></div>
+        </div>
+
+        <!-- 6. Vista de Consulta --><div data-page="consultation" class="animate-in fade-in">
+            <h2 class="text-xl font-semibold mb-6 text-blue-600 flex items-center">
+                <i data-lucide="search" class="w-5 h-5 mr-2"></i>
+                Consulta y Filtrado de Registros
+            </h2>
+            
+            <!-- Controles de Filtrado --><div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4 mb-6 p-4 bg-gray-100 rounded-lg shadow-inner">
+                <div class="flex-1 relative">
+                    <label for="filterDate" class="block text-xs font-medium text-gray-600 mb-1">Filtrar por Día</label>
+                    <div class="relative">
+                        <i data-lucide="calendar" class="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400"></i>
+                        <input id="filterDate" type="date" class="block w-full pl-8 pr-3 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 transition duration-150">
+                    </div>
+                </div>
+                <div class="flex-1 relative">
+                    <label for="filterTime" class="block text-xs font-medium text-gray-600 mb-1">Filtrar por Hora (Opcional)</label>
+                    <div class="relative">
+                        <i data-lucide="clock" class="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400"></i>
+                        <input id="filterTime" type="time" class="block w-full pl-8 pr-3 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 transition duration-150">
+                    </div>
+                </div>
+                <div class="sm:self-end">
+                    <button id="clearFiltersBtn" class="w-full sm:w-auto px-4 py-2 mt-4 sm:mt-0 text-sm font-semibold rounded-lg bg-red-500 text-white hover:bg-red-600 shadow-md transition duration-200">
+                        Limpiar Filtros
+                    </button>
+                </div>
+            </div>
+
+            <div id="loadingIndicator" class="flex items-center justify-center p-8 hidden">
+                <i data-lucide="loader-2" class="w-6 h-6 animate-spin text-blue-600 mr-2"></i>
+                <p class="text-gray-600">Cargando registros...</p>
+            </div>
+            
+            <!-- Tabla de Resultados --><div class="overflow-x-auto rounded-lg shadow-lg border border-gray-200">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-blue-50">
+                        <tr>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Día y Hora</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Portátil ID</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Alumno/a(s)</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Curso</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recordsTableBody" class="bg-white divide-y divide-gray-100">
+                        <tr>
+                            <td colspan="4" class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 text-center">
+                                No hay registros disponibles.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+    
+    <!-- 7. Pie de Página --><footer class="mt-8 p-4 text-center text-xs text-gray-500">
+        <p>© 2025 Registro Portátiles IES María Inmaculada. Desarrollado con JavaScript y Supabase para seguimiento en tiempo real.</p>
+    </footer>
+
+    <!-- 8. Lógica JavaScript y Supabase (MÓDULO) --><script type="module">
+        import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+        
+        // --- Variables Globales y Configuración (CRÍTICO) ---
+        // 1. URL de Supabase (proporcionada por el usuario o de entorno)
+        const SUPABASE_URL_DEFAULT = 'https://hxynaznlilcaafsvqium.supabase.co'; 
+        // 2. CLAVE ANON (proporcionada por el usuario o de entorno)
+        const SUPABASE_ANON_KEY_DEFAULT = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh4eW5hem5saWxjYWFmc3ZxaXVtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjQ0OTcyODMsImV4cCI6MjA4MDA3MzI4M30.R_QUn2UYaBzR0GOkpkKRoR2x2nVvwlVBPQiZ2ptwrOs'; 
+
+        const SUPABASE_URL = typeof __supabase_url !== 'undefined' ? __supabase_url : SUPABASE_URL_DEFAULT;
+        const SUPABASE_ANON_KEY = typeof __supabase_anon_key !== 'undefined' ? __supabase_anon_key : SUPABASE_ANON_KEY_DEFAULT;
+        
+        // --- DEPURACIÓN: Comprobar que las claves se cargaron desde el entorno ---
+        console.log(`Supabase URL Check: ${SUPABASE_URL.substring(0, 30)}...`);
+        console.log(`Supabase Key Check: ${SUPABASE_ANON_KEY.substring(0, 10)}...`);
+        
+        // Inicialización del Cliente Supabase 
+        const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        
+        // La tabla que estás usando
+        const TABLE_NAME = 'laptop_usage'; 
+
+        // Configuración de Portátiles
+        const CARTS = {
+            Upstairs: ['Epsilon', 'Ómicron', 'Omega'],
+            Downstairs: ['Alfa', 'Beta', 'Delta']
+        };
+        const LAPTOPS_PER_CART = 10;
+        let allLaptopIds = [];
+
+        // --- Estado de la UI ---
+        let recordsCache = [];
+        let filterDate = '';
+        let filterTime = '';
+
+        // --- Inicialización y Event Listeners ---
+        window.onload = async function() {
+            allLaptopIds = generateLaptopIds();
+            populateLaptopSelector(allLaptopIds);
+            setupPageNavigation();
+            
+            document.getElementById('laptopForm').addEventListener('submit', handleFormSubmit);
+            document.getElementById('filterDate').addEventListener('change', (e) => {
+                filterDate = e.target.value;
+                renderRecords();
+            });
+            document.getElementById('filterTime').addEventListener('change', (e) => {
+                filterTime = e.target.value;
+                renderRecords();
+            });
+            document.getElementById('clearFiltersBtn').addEventListener('click', () => {
+                document.getElementById('filterDate').value = '';
+                document.getElementById('filterTime').value = '';
+                filterDate = '';
+                filterTime = '';
+                renderRecords();
+            });
+
+            // Ahora que las claves están configuradas, intentamos la conexión directa
+            await subscribeToRecords();
+            
+            lucide.createIcons();
+        };
+
+        // --- Funciones de Datos (Supabase) ---
+
+        // Suscripción en tiempo real a la tabla
+        async function subscribeToRecords() {
+            setLoadingState(true, true);
+            
+            supabase.channel('public:laptop_usage')
+                .on('postgres_changes', { event: '*', schema: 'public', table: TABLE_NAME }, async (payload) => {
+                    await loadRecords();
+                })
+                .subscribe(async (status) => {
+                    if (status === 'SUBSCRIBED') {
+                        await loadRecords();
+                    }
+                });
+        }
+
+        // Carga y ordenación de todos los registros
+        async function loadRecords() {
+            const { data, error } = await supabase
+                .from(TABLE_NAME)
+                .select('*')
+                .order('timestamp', { ascending: false }); 
+
+            if (error) {
+                console.error("Error al cargar registros:", error);
+                setLoadingState(false, true);
+                // Mensaje de error ajustado para RLS/Tabla
+                showMessage(`Error al cargar datos. CRÍTICO: Asegúrate de que la política RLS de LECTURA (SELECT) está activa para 'anon' y que la tabla existe: ${error.message}`, true);
+                return;
+            }
+
+            recordsCache = data;
+            renderRecords();
+            setLoadingState(false, false);
+        }
+
+        // Inserción de un nuevo registro
+        async function insertRecord(recordData) {
+            const dataToInsert = {
+                timestamp: recordData.timestamp,
+                studentName1: recordData.studentName1,
+                studentName2: recordData.studentName2,
+                studentCourse: recordData.studentCourse,
+                laptopId: recordData.laptopId,
+            };
+
+            const { error } = await supabase
+                .from(TABLE_NAME)
+                .insert([dataToInsert]); 
+
+            if (error) {
+                console.error("Error al añadir el documento (Supabase):", error);
+                // Lanzamos el error con un mensaje más detallado para el usuario
+                throw new Error(`Detalles del Error: ${error.message}. Causa más probable: RLS de INSERT incorrecta para 'anon' o nombre de columna incorrecto. `);
+            }
+
+            return true;
+        }
+
+        // --- Funciones de Lógica de la Aplicación ---
+        
+        function generateLaptopIds() {
+            const ids = [];
+            const cartNames = [...CARTS.Upstairs, ...CARTS.Downstairs];
+            for (const cart of cartNames) {
+                for (let i = 1; i <= LAPTOPS_PER_CART; i++) {
+                    ids.push(`${cart}${i}`);
+                }
+            }
+            return ids;
+        }
+
+        function populateLaptopSelector(ids) {
+            const select = document.getElementById('laptopSelect');
+            ids.forEach(id => {
+                const option = document.createElement('option');
+                option.value = id;
+                option.textContent = id;
+                select.appendChild(option);
+            });
+        }
+        
+        function setupPageNavigation() {
+            const navButtons = document.querySelectorAll('.page-nav');
+            const pages = document.querySelectorAll('[data-page]');
+            
+            navButtons.forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const targetPage = e.currentTarget.getAttribute('data-page-target');
+                    
+                    pages.forEach(page => page.classList.remove('is-active'));
+                    document.querySelector(`[data-page="${targetPage}"]`).classList.add('is-active');
+
+                    navButtons.forEach(btn => {
+                        btn.classList.remove('bg-blue-600', 'text-white', 'hover:bg-blue-700');
+                        btn.classList.add('bg-gray-200', 'text-gray-700', 'hover:bg-gray-300');
+                    });
+                    e.currentTarget.classList.remove('bg-gray-200', 'text-gray-700', 'hover:bg-gray-300');
+                    e.currentTarget.classList.add('bg-blue-600', 'text-white', 'hover:bg-blue-700');
+                });
+            });
+        }
+
+        async function handleFormSubmit(e) {
+            e.preventDefault();
+
+            const form = e.target;
+            const studentName1 = form.studentName1.value.trim();
+            const studentName2 = form.studentName2.value.trim();
+            const studentCourse = form.studentCourse.value.trim();
+            const selectedLaptop = form.laptopSelect.value;
+            
+            if (!studentName1 || !studentCourse || !selectedLaptop) {
+                showMessage("Los campos 'Nombre Alumno 1', 'Curso' y 'Portátil' son obligatorios.", true);
+                return;
+            }
+            
+            setLoadingState(true, false);
+            
+            try {
+                const recordData = {
+                    studentName1: studentName1,
+                    studentName2: studentName2 || null, 
+                    studentCourse: studentCourse,
+                    laptopId: selectedLaptop,
+                    timestamp: new Date().toISOString(), 
+                };
+                
+                await insertRecord(recordData);
+                
+                const assignedTo = studentName2
+                    ? `${studentName1} y ${studentName2}`
+                    : studentName1;
+
+                form.reset();
+                showMessage(`¡Registro exitoso! ${selectedLaptop} asignado a ${assignedTo}.`);
+
+            } catch (error) {
+                console.error("Error de registro (FATAL):", error);
+                // Mostramos el mensaje de error mejorado
+                showMessage(`Error al guardar el registro. Por favor, revisa la política RLS de INSERT en Supabase: ${error.message}`, true);
+            } finally {
+                setLoadingState(false, false);
+                lucide.createIcons(); 
+            }
+        }
+        
+        function renderRecords() {
+            const tableBody = document.getElementById('recordsTableBody');
+            tableBody.innerHTML = '';
+            
+            let filtered = recordsCache;
+
+            if (filterDate) {
+                const dateTarget = new Date(filterDate);
+                dateTarget.setUTCHours(0, 0, 0, 0);
+
+                filtered = filtered.filter(record => {
+                    const recordDate = new Date(record.timestamp);
+                    recordDate.setUTCHours(0, 0, 0, 0); 
+                    return recordDate.getTime() === dateTarget.getTime();
+                });
+            }
+
+            if (filterTime) {
+                const [targetHour, targetMinute] = filterTime.split(':').map(Number);
+                
+                filtered = filtered.filter(record => {
+                    const recordDate = new Date(record.timestamp);
+                    const recordHour = recordDate.getHours();
+                    const recordMinute = recordDate.getMinutes();
+
+                    return recordHour === targetHour && recordMinute === targetMinute;
+                });
+            }
+            
+            if (filtered.length === 0) {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td colspan="4" class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 text-center">
+                        No se encontraron registros.
+                    </td>
+                `;
+                tableBody.appendChild(row);
+                return;
+            }
+
+            filtered.forEach(record => {
+                const row = document.createElement('tr');
+                row.className = 'hover:bg-gray-50 transition duration-150';
+
+                const timestamp = new Date(record.timestamp);
+                const formattedTimestamp = timestamp.toLocaleDateString('es-ES', { 
+                    year: 'numeric', 
+                    month: '2-digit', 
+                    day: '2-digit', 
+                    hour: '2-digit', 
+                    minute: '2-digit',
+                    second: '2-digit'
+                });
+
+                const studentName = record.studentName2 && record.studentName2.trim()
+                    ? `${record.studentName1} y ${record.studentName2}`
+                    : record.studentName1;
+
+                row.innerHTML = `
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">${formattedTimestamp}</td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-indigo-100 text-indigo-800">
+                            ${record.laptopId}
+                        </span>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-800">${studentName}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-800">${record.studentCourse}</td>
+                `;
+                tableBody.appendChild(row);
+            });
+        }
+
+        // --- Funciones de Utilidad ---
+        function showMessage(msg, isError = false) {
+            const el = document.getElementById('message');
+            el.textContent = msg;
+            el.className = `mt-4 p-3 rounded-lg text-sm font-medium ${isError ? 'bg-red-100 text-red-800 border border-red-300' : 'bg-green-100 text-green-800 border border-green-300'}`;
+            el.style.display = 'block';
+        }
+
+        function setLoadingState(isLoading, isInitialLoad) {
+            const btn = document.getElementById('submitButton');
+            const loadingIndicator = document.getElementById('loadingIndicator');
+
+            if (isLoading && !isInitialLoad) {
+                btn.disabled = true;
+                btn.classList.add('bg-blue-400');
+                btn.innerHTML = `<i data-lucide="loader-2" class="w-5 h-5 animate-spin mr-2"></i> Procesando...`;
+            } else {
+                btn.disabled = false;
+                btn.classList.remove('bg-blue-400');
+                btn.innerHTML = `<i data-lucide="laptop" class="w-5 h-5 mr-2"></i> Registrar Uso`;
+            }
+            
+            if (isInitialLoad) {
+                loadingIndicator.classList.toggle('hidden', !isLoading);
+            }
+            lucide.createIcons(); 
+        }
+        
+    </script>
+</body>
+</html>
